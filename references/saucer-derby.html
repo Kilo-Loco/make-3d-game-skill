@@ -5,14 +5,14 @@
 <title>Saucer derby</title>
 <meta name="claude:search" content="A 3D browser game: an alien flying saucer demolition derby in a floating arena beside a ringed gas giant. The player rams, slams and tractor-beams seven chrome hot-rod saucers until one is left flying. Real-time physics, dents, explosions, a black hole and space cows. Also works as a self-playing WebGL graphics demo. Similar to bumper cars, destruction derby and arena battle games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;700;800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="../assets/fonts/shrikhand.css">
+<link rel="stylesheet" href="../assets/fonts/barlow-semi-condensed.css">
 <style>
 :root{color-scheme:dark;--cream:#fff0d2;--red:#e5352b;--yel:#ffc63a;--deep:#04191b;--hull:#0b2a2c;
 --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--deep);color:var(--cream);font:500 16px/1.4 "Saira Semi Condensed","Arial Narrow",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+body{margin:0;background:var(--deep);color:var(--cream);font:500 16px/1.4 "Barlow Semi Condensed","Arial Narrow",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
@@ -147,9 +147,9 @@ body.pad #pause:has(#gfx.sel) #gfxh{visibility:visible}
   <ul class="keys p" style="margin-top:36px;justify-content:center"><li><kbd>View</kbd>director camera</li><li><kbd>D-pad down</kbd>hide everything but the wreckage</li><li><kbd>D-pad up</kbd>sound</li></ul>
   <ul class="keys k" style="margin-top:36px;justify-content:center"><li><kbd>C</kbd>director camera</li><li><kbd>H</kbd>hide everything but the wreckage</li><li><kbd>M</kbd>sound</li></ul>
 </section>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+<script src="../assets/starter/lib/three.js"></script>
 <script type="module">
-import * as THREE from 'three';
+const THREE = window.THREE;
 
 /* ───────────────────────── helpers ───────────────────────── */
 const { PI, sin, cos, abs, min, max, sqrt, hypot, floor, random, exp, atan2, pow, sign } = Math;
@@ -1553,7 +1553,7 @@ const gpad = (() => {
 const breathe = () => new Promise(r => setTimeout(r, 0));
 (async () => {
   const b = $('play'), say = async t => { b.textContent = t; await breathe(); };
-  try { await Promise.race([Promise.all([document.fonts.load('40px Shrikhand', 'SAUCER DERBY 0123456789'), document.fonts.load('700 16px "Saira Semi Condensed"')]), new Promise(r => setTimeout(r, 3500))]); } catch { /* fallback faces are fine */ }
+  try { await Promise.race([Promise.all([document.fonts.load('40px Shrikhand', 'SAUCER DERBY 0123456789'), document.fonts.load('700 16px "Barlow Semi Condensed"')]), new Promise(r => setTimeout(r, 3500))]); } catch { /* fallback faces are fine */ }
   await say('Bolting down the arena'); adTex.draw(); buildArena();
   for (let i = 0; i < ROSTER.length; i++) { await say(`Waxing saucer ${i + 1} of ${ROSTER.length}`); ships.push(new Ship(i)); }
   for (let i = 0; i < 3; i++) cows.push(makeCow());

@@ -19,7 +19,8 @@ The engine does not care what moves. For each genre: the camera, what `control` 
 ## Traps
 
 - **Platformer**: a camera that swings while the player lines up a jump. Keep turn low, and draw a small dark disc on whatever is directly below the hero, so the landing spot is clear.
-- **First person**: the player sees no hero, so the weapon or hands carry the design. Give them as many parts as a hero, with sway and recoil. The title screen still needs a body for the director to film; hide it only while `playing()`.
+- **First person**: the player sees no hero, so the weapon or hands carry the design. Give them as many parts as a hero, with sway and recoil. The title screen still needs a body for the director to film; hide it with `G.visible = !(game.mode === 'play' && !cam.director)`, not with `playing()`, which is false when the AI plays. Build the view model as a group added to `camera`, and call `scene.add(camera)`. On portrait screens move it farther away; scaling it does nothing. Add a crosshair, and an arrow at the screen edge for threats behind the player. Dragging on the right half looks around on touch screens.
+- **Indoors**: the ceiling and the window wall must have `castShadow = false`, or no sunlight gets in. Put the giant thing outside a very large window, light the room with bright `lamps` cards and `glow`, and keep columns out of the AI's straight lines or steer around them.
 - **Above**: the background giant is out of frame during play. Put the spectacle in the ground and keep the giant for the title and director.
 - **Flying**: speed is invisible without things to pass. Fill the air: clouds, balloons, arches, birds, `addMotes`.
 - **Swarms**: over about 30 enemies, use `InstancedMesh` and `shards` on death; keep `shatter` for the big ones.

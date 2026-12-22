@@ -17,6 +17,7 @@ How Saucer Derby gets its look and feel, written so it carries over to other gam
 ## Light and colour
 
 - One warm key light, low (15 to 40 degrees up), with a cool or complementary fill. The hemisphere light stays weak, near .55.
+- **Sun in the background** (sunsets): everything facing the camera is in shade. Raise the hemisphere light to about 1 and add a weak directional light from behind the camera with no shadow, then lower `exposure` and raise `contrast` until the sky has colour again. Or put the sun to one side and paint the glow in `bakeSky`.
 - Choose the horizon colour first. `LOOK.haze` equals it, which ties ground, distance and sky together. Density about .002 for open air, 0 in space, .01 and up for fog.
 - Blacks have a colour: `shadowTint` is a few thousandths of the palette's cool colour.
 - About 60% quiet surroundings, 30% second colour, 10% saturated. The saturated part belongs to the hero and to things that matter in play.
@@ -37,6 +38,8 @@ float m=n1.r*.6+n2.g*.4;al=mix(uLo,uHi,m)*(.7+.6*n3.a);al=mix(al,uInkA,fPaint.r*
 float w=sin(vW.x*1.6+n2.r*9.+n1.g*14.)*.5+.5;al=mix(uLo,uHi,w*.35+n1.b*.65);al*=.92+.16*n3.a;fRough=.95-.1*w;fMetal=0.;
 // ice (mirror: true, bump .3)
 float cr=smoothstep(.06,.0,abs(n2.r-.5))*.6;al=mix(uLo,uHi,n1.r)+cr*.15;fRough=.06+.25*n1.g+cr*.4;fMetal=0.;
+// water (mirror: true, flow .3 to .8). uLo deep colour, uHi shallow or sky-lit colour
+al=mix(uLo,uHi,n1.r*.6);fRough=.06+.10*n2.r;fMetal=0.;
 // wet street (mirror: true)
 float pud=smoothstep(.52,.62,n1.r*.7+n2.b*.3);al=mix(uLo,uHi,n3.a)*(1.-pud*.5);fRough=mix(.85,.05,pud);fMetal=0.;al=mix(al,uInkA,fPaint.r*(1.-n3.a*.6));
 ```
@@ -79,3 +82,21 @@ Give the player a small thumb on the scale. In the original they take 40% less d
 - The start button, loading lines, countdown, shouts and results all have the game's voice: "Waxing saucer 3 of 8", "Start wrecking", "Sold for parts". Short, dry, specific.
 - On-screen labels stay plain: the player should never have to decode a joke to learn a control.
 - Avoid trademarks, real brands and characters that belong to others.
+
+### Bundled typefaces
+
+One file each in `assets/fonts`, named like `black-ops-one.css`. Basic Latin letters only.
+
+| Mood | Display faces |
+|---|---|
+| Arcade, toys, cartoon | Bungee, Bungee Shade, Bangers, Rubik Mono One, Gluten, Fredoka |
+| Retro, diner, funfair | Shrikhand, Caprasimo |
+| Art deco, elegant | Poiret One, Cinzel |
+| Western, circus | Sancreek, Holtwood One SC |
+| Medieval, fantasy | Grenze Gotisch, Cinzel |
+| Horror, slime, broken machines | Rubik Wet Paint, Rubik Glitch |
+| Military, industrial, sport | Black Ops One, Bebas Neue, Oswald |
+| Science fiction | Unbounded, Chakra Petch, Exo 2 |
+| Pixel | Jersey 10, Silkscreen |
+
+For body text: Barlow Semi Condensed, Chakra Petch, Nunito, Fredoka, Oswald, Exo 2, Rubik. Use a different display face from the user's earlier games when you know them. All are under the SIL Open Font License: keep `OFL.txt` with them, and leave the comments in `fonts.css`.

@@ -4,8 +4,8 @@
 
 | Choice | Why | Keep? |
 |---|---|---|
-| One `index.html`, no build | Opens anywhere, publishes as a single page, nothing to rot | Yes |
-| three.js 0.187.0 from a CDN, pinned | Mature renderer; pinned because the shaders patch its internal chunks, which change between versions | Yes. Upgrade only on purpose, then look at everything again |
+| One `index.html`, no build | Opens anywhere, publishes as a single page, nothing to rot | Yes. The starter keeps three.js and fonts beside it in `lib/`, and `pack.sh` folds them in |
+| three.js 0.187.0, pinned. The original loads it from a CDN | Mature renderer; pinned because the shaders patch its internal chunks, which change between versions | Yes. The skill bundles that version, so games work offline. Upgrade only on purpose, then look at everything again |
 | Only the core module, no add-ons | Its own post-processing is smaller and tuned to this look | Yes |
 | No models, textures or audio files | Loads in seconds, no licences, everything can react and break | Yes by default. Add a file only if the user brings one |
 | Hand-written physics at a fixed 120 Hz | A few bodies with exaggerated rules. A physics library makes it realistic, which is not the same as fun | Usually. A library earns its place for stacks, ropes or ragdolls |
@@ -30,7 +30,7 @@ The starter has 1 to 5 and 7 to 10 built in. For 6 it has `shatter`, which works
 
 ## Technique index
 
-Lines in `saucer-derby.html`. Lines are long, so read narrow ranges.
+Lines in `saucer-derby.html`. This copy loads the bundled three.js and fonts, so it plays offline; its small text uses Barlow where the original uses Saira. Lines are long, so read narrow ranges.
 
 | Lines | Technique | Reuse it for |
 |---|---|---|
